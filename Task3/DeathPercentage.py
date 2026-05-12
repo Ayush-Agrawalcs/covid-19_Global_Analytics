@@ -65,6 +65,7 @@ continent_df = fg.join(
     "left"
 )
 
+
 continent_death = continent_df.groupBy(
     col("wm.Continent")
 ).agg(
