@@ -71,7 +71,7 @@ fastest_growth_df.write.mode("overwrite").parquet(
 
 
 #Peak Recovery Day
-peak_window = Window.partitionBy("Country").orderBy(
+peak_window = Window.partitionBy("Country_Region").orderBy(
     col("Recovery_percentage").desc()
 )
 
