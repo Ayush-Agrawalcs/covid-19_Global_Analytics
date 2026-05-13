@@ -7,11 +7,11 @@ spark = SparkSession.builder.appName("Task3-DeathPercentageAnalytics").getOrCrea
 # Read Parquet Files (from staging)
 
 full_grouped = spark.read.parquet(
-    "hdfs://localhost:9000/data/covid/staging/full_grouped.parquet"
+    "hdfs://localhost:9000/data/covid/staging/full_grouped"
 )
 
 worldometer = spark.read.parquet(
-    "hdfs://localhost:9000/data/covid/staging/worldometer_data.parquet"
+    "hdfs://localhost:9000/data/covid/staging/worldometer_data"
 )
 
 
@@ -61,7 +61,7 @@ wm = worldometer.alias("wm")
 
 continent_df = fg.join(
     wm,
-    col("fg.`Country/Region`") == col("wm.`Country/Region`"),
+    col("fg.`Country_Region`") == col("wm.`Country_Region`"),
     "left"
 )
 
@@ -88,7 +88,7 @@ continent_death.write.mode("overwrite").parquet(
 
 # 4️ Country with Highest Overall Death Percentage
 
-country_highest = full_grouped.groupBy("Country/Region").agg(
+country_highest = full_grouped.groupBy("Country_Region").agg(
     _sum("Deaths").alias("Total_Deaths"),
     _sum("Confirmed").alias("Total_Confirmed")
 ).withColumn(
@@ -109,7 +109,7 @@ country_highest.write.mode("overwrite").parquet(
 # Formula: Total Deaths / Population
 
 country_totals = continent_df.groupBy(
-    col("fg.`Country/Region`"),
+    col("fg.`Country_Region`"),
     col("wm.Population")
 ).agg(
     _sum(col("fg.Deaths")).alias("Total_Deaths")

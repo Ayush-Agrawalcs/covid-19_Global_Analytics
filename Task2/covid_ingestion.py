@@ -125,8 +125,7 @@ def clean_name(df):
             .replace(".","")
             .replace("-", "_")
         )
-
-    df=df.withColumnRenamed(col,new_col)
+        df=df.withColumnRenamed(col,new_col)
     return df
 
 def data_preprocessing(df:DataFrame,file_name) -> DataFrame:
@@ -168,6 +167,7 @@ def main():
         df = read_data(file_name, schema)
         df = clean_name(df)
         df = data_preprocessing(df, file_name)
+        df.printSchema()
         save_data(df, file_name[:-4])
 
 if __name__ == "__main__":
